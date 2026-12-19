@@ -35,7 +35,7 @@ pipeline {
                                     script {
                                         def mvn = tool 'maven'
                                         withSonarQubeEnv('SonarQube-Car') {
-                                            sh "${mvn}/bin/mvn clean verify sonar:sonar -Dsonar.projectKey=car -Dsonar.projectName=car -DskipTests"
+                                            sh "${mvn}/bin/mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=car -Dsonar.projectName=car -DskipTests"
                                         }
                                     }
                                 }
@@ -62,7 +62,7 @@ pipeline {
                                     script {
                                         def mvn = tool 'maven'
                                         withSonarQubeEnv('SonarQube-Client') {
-                                            sh "${mvn}/bin/mvn clean verify sonar:sonar -Dsonar.projectKey=client -Dsonar.projectName=client -DskipTests"
+                                            sh "${mvn}/bin/mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=client -Dsonar.projectName=client -DskipTests"
                                         }
                                     }
                                 }
